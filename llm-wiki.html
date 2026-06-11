@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LLM Wiki — User Manual</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #0f1117;
+      color: #e2e8f0;
+      min-height: 100vh;
+      padding: 60px 24px;
+    }
+
+    .container { max-width: 720px; margin: 0 auto; }
+
+    .back {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: #818cf8;
+      text-decoration: none;
+      font-size: 0.88rem;
+      margin-bottom: 40px;
+    }
+    .back:hover { color: #a5b4fc; }
+
+    h1 { font-size: 1.8rem; font-weight: 700; color: #f8fafc; margin-bottom: 8px; }
+
+    .subtitle { color: #94a3b8; font-size: 0.95rem; margin-bottom: 40px; }
+
+    h2 {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: #c7d2fe;
+      margin: 36px 0 12px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid #2d3148;
+    }
+
+    p { color: #cbd5e1; font-size: 0.92rem; line-height: 1.7; margin-bottom: 12px; }
+
+    ol, ul { color: #cbd5e1; font-size: 0.92rem; line-height: 1.7; padding-left: 20px; margin-bottom: 12px; }
+
+    li { margin-bottom: 6px; }
+
+    code {
+      background: #1e2130;
+      border: 1px solid #2d3148;
+      border-radius: 4px;
+      padding: 1px 6px;
+      font-size: 0.85em;
+      font-family: "SF Mono", "Fira Code", monospace;
+      color: #a5b4fc;
+    }
+
+    pre {
+      background: #1e2130;
+      border: 1px solid #2d3148;
+      border-radius: 8px;
+      padding: 16px 20px;
+      overflow-x: auto;
+      margin-bottom: 16px;
+    }
+
+    pre code {
+      background: none;
+      border: none;
+      padding: 0;
+      font-size: 0.85rem;
+      color: #e2e8f0;
+    }
+
+    .tag-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 32px;
+    }
+
+    .tag {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      background: #312e81;
+      color: #a5b4fc;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .links-row {
+      display: flex;
+      gap: 16px;
+      margin-bottom: 36px;
+    }
+
+    .links-row a {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: #818cf8;
+      text-decoration: none;
+    }
+
+    .links-row a:hover { color: #a5b4fc; text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <a class="back" href="index.html">← Back to projects</a>
+
+    <h1>LLM Wiki</h1>
+    <p class="subtitle">A Claude-powered personal knowledge base, based on Andrej Karpathy's LLM Wiki pattern.</p>
+
+    <div class="tag-row">
+      <span class="tag">AI</span>
+      <span class="tag">Knowledge Base</span>
+      <span class="tag">Claude Code</span>
+      <span class="tag">Obsidian</span>
+    </div>
+
+    <div class="links-row">
+      <a href="https://github.com/codexmerchant/llm-wiki" target="_blank">⬡ GitHub Repository</a>
+    </div>
+
+    <h2>What it does</h2>
+    <p>
+      Drop any source document (web article, PDF transcript, notes) into the <code>raw/</code>
+      folder, then ask Claude to ingest it. Claude reads the source, builds or updates
+      interconnected wiki pages in <code>wiki/</code>, and maintains a running log of all changes.
+      Over time it becomes a searchable, interlinked knowledge base you can query in plain English.
+    </p>
+
+    <h2>Prerequisites</h2>
+    <ul>
+      <li>Claude Code CLI — <code>npm install -g @anthropic-ai/claude-code</code></li>
+      <li>An Anthropic API key (<a href="https://console.anthropic.com" target="_blank" style="color:#818cf8">console.anthropic.com</a>)</li>
+      <li>Git</li>
+    </ul>
+
+    <h2>Running locally</h2>
+    <ol>
+      <li>Clone the repo:
+        <pre><code>git clone https://github.com/codexmerchant/llm-wiki.git
+cd llm-wiki</code></pre>
+      </li>
+      <li>Set your API key:
+        <pre><code>export ANTHROPIC_API_KEY=your_key_here</code></pre>
+      </li>
+      <li>Start Claude Code in the wiki directory:
+        <pre><code>claude</code></pre>
+      </li>
+      <li>Drop a source file into <code>raw/</code>, then tell Claude:<br/>
+        <code>"Ingest the file I just added to raw/"</code>
+      </li>
+    </ol>
+
+    <h2>Running in Docker</h2>
+    <ol>
+      <li>Build the image:
+        <pre><code>docker build -t llm-wiki .</code></pre>
+      </li>
+      <li>Run with your API key and your local files mounted:
+        <pre><code>docker run -it \
+  -e ANTHROPIC_API_KEY=your_key_here \
+  -v $(pwd):/app \
+  llm-wiki</code></pre>
+      </li>
+    </ol>
+
+    <h2>Folder structure</h2>
+    <pre><code>raw/          ← drop source documents here (never modified by Claude)
+wiki/         ← generated + maintained wiki pages
+wiki/index.md ← table of contents
+wiki/log.md   ← append-only changelog
+prompts/      ← prompts used to build and run this project
+CLAUDE.md     ← agent instructions (the brain of the wiki)</code></pre>
+
+    <h2>Example workflow</h2>
+    <ol>
+      <li>Save a web article as a <code>.md</code> file into <code>raw/</code></li>
+      <li>Tell Claude: <em>"Ingest the new file in raw/"</em></li>
+      <li>Claude creates/updates wiki pages and appends to the log</li>
+      <li>Ask questions: <em>"What are the best neighborhoods to stay in Tokyo?"</em></li>
+      <li>Claude answers from the wiki and offers to save the answer as a new page</li>
+    </ol>
+
+  </div>
+</body>
+</html>
